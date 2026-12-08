@@ -1,4 +1,4 @@
-package sistema_de_cargas.api;
+package sistemadecargas.api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

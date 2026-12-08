@@ -1,10 +1,9 @@
-package sistema_de_cargas.api.Service;
+package sistemadecargas.api.service;
 
-import sistema_de_cargas.api.DTO.CargaRequestDTO;
-import sistema_de_cargas.api.DTO.CargaResponseDTO;
-import sistema_de_cargas.api.Model.ServicoCarga;
-import sistema_de_cargas.api.Repository.ServicoCargaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import sistemadecargas.api.dto.CargaRequestDTO;
+import sistemadecargas.api.dto.CargaResponseDTO;
+import sistemadecargas.api.model.ServicoCarga;
+import sistemadecargas.api.repository.ServicoCargaRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -15,8 +14,11 @@ import java.util.stream.Collectors;
 @Service
 public class ServicoCargaService {
 
-    @Autowired
-    private ServicoCargaRepository repository;
+    private final ServicoCargaRepository repository;
+
+    public ServicoCargaService(ServicoCargaRepository repository) {
+        this.repository = repository;
+    }
 
     public CargaResponseDTO salvarCarga(CargaRequestDTO dto) {
         ServicoCarga carga = new ServicoCarga();

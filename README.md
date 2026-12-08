@@ -26,12 +26,12 @@ API REST para registrar serviços de carga, consultar cargas disponíveis para f
 ## Estrutura do projeto
 
 ```text
-src/main/java/sistema_de_cargas/api/
-  Controller/   Rotas HTTP de cargas e faturas
-  DTO/          Dados de entrada e saída da API
-  Model/        Entidades JPA e relacionamentos
-  Repository/   Acesso aos dados com Spring Data
-  Service/      Regras de cadastro, faturamento e pagamento
+src/main/java/sistemadecargas/api/
+  controller/   Rotas HTTP de cargas e faturas
+  dto/          Dados de entrada e saída da API
+  model/        Entidades JPA e relacionamentos
+  repository/   Acesso aos dados com Spring Data
+  service/      Regras de cadastro, faturamento e pagamento
 
 src/main/resources/
   application.properties
@@ -132,6 +132,8 @@ Exemplo de corpo para `POST /api/cargas`:
 | `POST` | `/api/faturas` | Gera uma fatura com as cargas indicadas em `idsCargas`. |
 | `GET` | `/api/faturas` | Lista faturas com seus dados e cargas associadas. |
 | `GET` | `/api/faturas/{id}` | Consulta os detalhes de uma fatura. Retorna `404` quando o ID não existe. |
+| `PUT` | `/api/faturas/{id}` | Atualiza os dados da fatura e substitui suas cargas pelas informadas em `idsCargas`. |
+| `DELETE` | `/api/faturas/{id}` | Exclui a fatura e desassocia suas cargas. |
 | `PUT` | `/api/faturas/{id}/pagar?dataPagamento=AAAA-MM-DD` | Registra o pagamento da fatura e atualiza o status e a data de pagamento das cargas associadas. |
 
 Exemplo de corpo para `POST /api/faturas`:

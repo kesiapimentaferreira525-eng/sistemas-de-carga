@@ -1,6 +1,6 @@
-package sistema_de_cargas.api.Repository;
+package sistemadecargas.api.repository;
 
-import sistema_de_cargas.api.Model.ServicoCarga;
+import sistemadecargas.api.model.ServicoCarga;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

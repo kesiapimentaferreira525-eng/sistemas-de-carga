@@ -1,6 +1,6 @@
-package sistema_de_cargas.api.DTO;
+package sistemadecargas.api.dto;
 
-import sistema_de_cargas.api.Model.ServicoCarga;
+import sistemadecargas.api.model.ServicoCarga;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 

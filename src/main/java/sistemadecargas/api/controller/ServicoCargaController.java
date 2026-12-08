@@ -1,9 +1,8 @@
-package sistema_de_cargas.api.Controller;
+package sistemadecargas.api.controller;
 
-import sistema_de_cargas.api.DTO.CargaRequestDTO;
-import sistema_de_cargas.api.DTO.CargaResponseDTO;
-import sistema_de_cargas.api.Service.ServicoCargaService;
-import org.springframework.beans.factory.annotation.Autowired;
+import sistemadecargas.api.dto.CargaRequestDTO;
+import sistemadecargas.api.dto.CargaResponseDTO;
+import sistemadecargas.api.service.ServicoCargaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,8 +13,11 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class ServicoCargaController {
 
-    @Autowired
-    private ServicoCargaService service;
+    private final ServicoCargaService service;
+
+    public ServicoCargaController(ServicoCargaService service) {
+        this.service = service;
+    }
 
     @PostMapping
     public ResponseEntity<CargaResponseDTO> criar(@RequestBody CargaRequestDTO dto) {

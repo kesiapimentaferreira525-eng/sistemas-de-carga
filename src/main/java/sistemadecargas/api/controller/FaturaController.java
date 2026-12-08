@@ -1,9 +1,8 @@
-package sistema_de_cargas.api.Controller;
+package sistemadecargas.api.controller;
 
-import sistema_de_cargas.api.DTO.FaturaRequestDTO;
-import sistema_de_cargas.api.DTO.FaturaResponseDTO;
-import sistema_de_cargas.api.Service.FaturaService;
-import org.springframework.beans.factory.annotation.Autowired;
+import sistemadecargas.api.dto.FaturaRequestDTO;
+import sistemadecargas.api.dto.FaturaResponseDTO;
+import sistemadecargas.api.service.FaturaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,8 +14,11 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class FaturaController {
 
-    @Autowired
-    private FaturaService faturaService;
+    private final FaturaService faturaService;
+
+    public FaturaController(FaturaService faturaService) {
+        this.faturaService = faturaService;
+    }
 
     @GetMapping
     public ResponseEntity<List<FaturaResponseDTO>> listar() {
@@ -31,6 +33,19 @@ public class FaturaController {
     @PostMapping
     public ResponseEntity<FaturaResponseDTO> gerarFatura(@RequestBody FaturaRequestDTO dto) {
         return ResponseEntity.ok(FaturaResponseDTO.fromEntity(faturaService.gerarFatura(dto)));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<FaturaResponseDTO> atualizarFatura(
+            @PathVariable Long id,
+            @RequestBody FaturaRequestDTO dto) {
+        return ResponseEntity.ok(FaturaResponseDTO.fromEntity(faturaService.atualizar(id, dto)));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> excluirFatura(@PathVariable Long id) {
+        faturaService.excluir(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}/pagar")

@@ -1,4 +1,4 @@
-package sistema_de_cargas.api.DTO;
+package sistemadecargas.api.dto;
 
 
 import java.math.BigDecimal;
